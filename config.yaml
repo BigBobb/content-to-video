@@ -1,0 +1,121 @@
+# Content-to-Video Pipeline Configuration
+# Copy to project directory and customize as needed
+
+output:
+  resolution: "1920x1080"
+  fps: 24
+
+video:
+  encoder: "h264_nvenc"       # h264_nvenc (GPU) or libx264 (CPU)
+  preset: "p2"                # NVENC: p1(fast)-p7(slow); CPU: medium
+  bitrate: "6000k"
+  rc: "cbr"                   # cbr (constant, best for slides) or vbr
+  cq: 18                      # Only used with vbr; lower = better, 15-23
+  maxrate: "6000k"
+  bufsize: "6000k"
+  pixel_format: "yuv420p"
+  movflags: "+faststart"
+
+audio:
+  engine: "edge-tts"          # Currently only edge-tts supported
+  voice: "zh-CN-YunyangNeural"
+  rate: "-5%"
+  pitch: "+0Hz"
+  bitrate: "192k"
+
+subtitle:
+  font: "Noto Sans SC"
+  font_size: 22
+  max_chars_per_line: 20
+  gap_seconds: 0.06
+  style: "Alignment=2,Outline=1,Shadow=1,BorderStyle=1,OutlineColour=&H33000000"
+  char_rate: 4.5              # Approximate Chinese chars/second for timing estimation
+
+ppt:
+  default_palette: "claude-light"
+
+# Color palette definitions
+palettes:
+  claude-light:
+    bg: "#FFFDFB"
+    primary: "#D97757"
+    primary_deep: "#E67D22"
+    dark: "#1A1A1A"
+    body: "#374151"
+    muted: "#6B7280"
+    card: "#FEF5F0"
+    white: "#FFFFFF"
+    blue: "#2563EB"
+    green: "#059669"
+    shadow: "#E8E3DF"
+    divider: "#E5E0DB"
+  midnight-executive:
+    bg: "#F5F7FA"
+    primary: "#1E2761"
+    primary_deep: "#15204A"
+    dark: "#0F1530"
+    body: "#374151"
+    muted: "#6B7280"
+    card: "#EEF0F5"
+    white: "#FFFFFF"
+    blue: "#2563EB"
+    green: "#059669"
+    shadow: "#DDE1E8"
+    divider: "#E0E4EB"
+  ocean-gradient:
+    bg: "#F8FAFB"
+    primary: "#065A82"
+    primary_deep: "#21295C"
+    dark: "#1A1A1A"
+    body: "#374151"
+    muted: "#6B7280"
+    card: "#EDF3F7"
+    white: "#FFFFFF"
+    blue: "#1C7293"
+    green: "#059669"
+    shadow: "#E0E5E8"
+    divider: "#E3E8EB"
+  forest-moss:
+    bg: "#FBFBF9"
+    primary: "#2C5F2D"
+    primary_deep: "#1E4220"
+    dark: "#1A1A1A"
+    body: "#374151"
+    muted: "#6B7280"
+    card: "#F0F5EE"
+    white: "#FFFFFF"
+    blue: "#2563EB"
+    green: "#97BC62"
+    shadow: "#E3E5E1"
+    divider: "#E6E8E4"
+  cherry-bold:
+    bg: "#FCFBFA"
+    primary: "#990011"
+    primary_deep: "#7A000E"
+    dark: "#1A1A1A"
+    body: "#374151"
+    muted: "#6B7280"
+    card: "#FCF0F0"
+    white: "#FCF6F5"
+    blue: "#2F3C7E"
+    green: "#059669"
+    shadow: "#E8E5E4"
+    divider: "#EBE8E7"
+
+# Theme selection rules (Claude auto-picks based on content topic)
+theme_rules:
+  midnight-executive:
+    keywords: ["商业", "金融", "企业", "市场", "投资", "管理", "战略", "财报"]
+    description: "深蓝专业感，适合商业汇报、金融分析"
+  ocean-gradient:
+    keywords: ["技术", "AI", "数据", "代码", "算法", "模型", "开发", "云"]
+    description: "科技蓝绿，适合技术分享、数据报告"
+  forest-moss:
+    keywords: ["自然", "环保", "健康", "农业", "医疗", "生物", "可持续"]
+    description: "绿色自然，适合健康医疗、环保主题"
+  cherry-bold:
+    keywords: ["产品", "发布", "创业", "营销", "品牌", "增长", "融资"]
+    description: "醒目大胆，适合产品发布、创业路演"
+  claude-light:
+    keywords: ["教育", "培训", "教程", "学习", "指南", "方法", "入门"]
+    description: "温和通用，适合教育培训、一般演示"
